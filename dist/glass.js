@@ -48,6 +48,37 @@
   hands.append(motion);
   ambience.append(light);
   ROOT.prepend(defs,ambience,hands,fracture);
+  // Optional original Blender render: use its depth-modulated alpha as the
+  // broader frosted silhouette. The inline contours remain the crisp/fallback pose.
+  const depthSources={open:"open",partner:"open-b",point:"point",fist:"fist"};
+  const depthReady=new Set();
+  const markDepth=(sprite,pose)=>{
+    sprite.dataset.depthPose=pose;
+    if(depthReady.has(pose)) sprite.querySelector("use")?.setAttribute("href","#glass-depth-"+pose);
+  };
+  if(!still.matches){
+    for(const [pose,filename] of Object.entries(depthSources)){
+      const source=new URL("./assets/glass-hand-"+filename+".webp",document.currentScript?.src||document.baseURI).href;
+      const loader=new Image();
+      loader.decoding="async";loader.src=source;
+      loader.decode().then(()=>{
+        const ns=defs.querySelector("defs");
+        if(!ns)return;
+        const mask=make("mask","",true), bitmap=make("image","",true), group=make("g","",true), silhouette=make("rect","",true);
+        mask.id="glass-alpha-"+pose;mask.setAttribute("maskUnits","userSpaceOnUse");
+        mask.setAttribute("mask-type","alpha");mask.setAttribute("x","0");mask.setAttribute("y","0");
+        mask.setAttribute("width","240");mask.setAttribute("height","375");
+        bitmap.setAttribute("href",source);bitmap.setAttribute("width","240");bitmap.setAttribute("height","375");
+        mask.append(bitmap);group.id="glass-depth-"+pose;
+        silhouette.setAttribute("width","240");silhouette.setAttribute("height","375");
+        silhouette.setAttribute("fill","url(#glass-wrist)");silhouette.setAttribute("mask","url(#"+mask.id+")");
+        group.append(silhouette);ns.append(mask,group);depthReady.add(pose);
+        for(const node of ROOT.querySelectorAll('[data-depth-pose="'+pose+'"]'))markDepth(node,pose);
+      }).catch(()=>{}); // Image/renderer can fail harmlessly; use the original drawn path.
+    }
+  }
+  markDepth(moving,"open");markDepth(pointerDepth,"point");
+
 
   let gx=innerWidth*.385, gy=innerHeight*.33, aimX=gx, aimY=gy, vx=0, vy=0;
   let angle=0, pose=0, poseVel=0, pointing=false, handWidth=clamp(innerWidth*.225,168,362);
@@ -69,7 +100,7 @@
   };
   const positionLight=()=>{
     if(ROOT.classList.contains("is-glass-red")) light.style.transform=
-      "translate3d("+aimX+"px,"+aimY+"px,0) translate(-50%,-50%)";
+      "translate3d("+(lockedPoint?.x??aimX)+"px,"+(lockedPoint?.y??aimY)+"px,0) translate(-50%,-50%)";
   };
   const applyPose=()=>{
     // Both drawings share a wrist. As the fingers fold, blend the contact
@@ -124,6 +155,7 @@
     hands.classList.add("is-present");
     planCompanion();
     const target=control(event.target);
+    hoverKnocks(target?.matches("[data-glass-mode]")?target:null);
     if(target){
       clearTimeout(releasePose);releasePose=0;
       changePose(!target.matches("[data-glass-mode],[data-glass-clear],[data-glass-ignore]"));
@@ -135,7 +167,7 @@
   const hideHand=()=>{
     clearTimeout(releasePose);releasePose=0;
     hands.classList.remove("is-present","is-pressing");
-    dismissCompanion();
+    dismissCompanion();endHoverKnocks();
     changePose(false);
   };
   const setStampPositions=()=>{
@@ -155,7 +187,7 @@
   let companion=null, companionWatch=0, companionEnd=0, companionContact=0, companionVisit=0, lastFineTime=0;
   const companionAllowed=()=> (
     fine.matches && innerWidth>=720 && !still.matches && !document.hidden &&
-    !ROOT.classList.contains("is-glass-red") && hands.classList.contains("is-present")
+    phase===0 && hands.classList.contains("is-present")
   );
   const dismissCompanion=()=>{
     clearTimeout(companionWatch);clearTimeout(companionEnd);clearTimeout(companionContact);
@@ -175,7 +207,8 @@
     hand.style.setProperty("--companion-entry", (innerWidth*(left?-.19:.19))+"px");
     hand.style.setProperty("--companion-drop", (visit%3===1?48:-31)+"px");
     hand.style.setProperty("--companion-tilt",tilt+"deg");
-    hand.append(svg("glass-companion-soft","#glass-open-partner"),svg("glass-companion-crisp","#glass-open-partner"));
+    const soft=svg("glass-companion-soft","#glass-open-partner");markDepth(soft,"partner");
+    hand.append(soft,svg("glass-companion-crisp","#glass-open-partner"));
     companion=hand;hands.insertBefore(hand,motion);
     if(visit%2===0){
       companionContact=setTimeout(()=>{
@@ -212,6 +245,8 @@
     hands.classList.remove("is-knocking");
     fracture.classList.remove("is-knocking","is-cracked","is-scattering");
     fracture.replaceChildren();
+    fracture.style.removeProperty("--glass-shard-page");
+    for(const node of hands.querySelectorAll(".glass-hit")) node.remove();
   };
   const impactHand=(x,y,dx,dy,rotation,kind,mirrored=false,duration=760)=>{
     const hit=make("div","glass-hit glass-hit--"+kind+(mirrored?" is-mirrored":""));
@@ -219,9 +254,10 @@
     hit.style.left=x+"px";hit.style.top=y+"px";
     hit.style.setProperty("--entry-x",dx+"px");hit.style.setProperty("--entry-y",dy+"px");
     hit.style.setProperty("--slap-turn",rotation+"deg");
-    const poseId=kind==="fist"?"#glass-fist":mirrored?"#glass-open-partner":"#glass-open";
-    hit.append(svg("glass-hit-soft",poseId),svg("glass-hit-crisp",poseId));
-    fracture.append(hit);
+    const poseId=["fist","pound","grip"].includes(kind)?"#glass-fist":mirrored?"#glass-open-partner":"#glass-open";
+    const soft=svg("glass-hit-soft",poseId);markDepth(soft,poseId==="#glass-fist"?"fist":mirrored?"partner":"open");
+    hit.append(soft,svg("glass-hit-crisp",poseId));
+    (["tap","pound","reach"].includes(kind)?hands:fracture).append(hit);
     later(duration+20,()=>hit.remove());
   };
   const crackWeb=(x,y,w,h)=>{
@@ -271,6 +307,9 @@
     fracture.prepend(spark,web);
   };
   const scatter=(x,y,w,h)=>{
+    const texture=stagedTexture;
+    if(texture?.url) fracture.style.setProperty("--glass-shard-page","url("+JSON.stringify(texture.url)+")");
+    fracture.style.setProperty("--shard-page-width",w+"px");fracture.style.setProperty("--shard-page-height",h+"px");
     const ox=clamp(x/w*100,7,93),oy=clamp(y/h*100,7,93);
     const rim=[[0,0],[26,0],[49,0],[76,0],[100,0],[100,19],[100,45],[100,78],[100,100],[79,100],[53,100],[25,100],[0,100],[0,69],[0,39],[0,18]];
     const inside=rim.map(([u,v],i)=>[ox+(u-ox)*(.24+i%4*.095),oy+(v-oy)*(.24+i%4*.095)]);
@@ -281,6 +320,7 @@
       const cx=xs.reduce((a,b)=>a+b,0)/xs.length, cy=ys.reduce((a,b)=>a+b,0)/ys.length;
       const n=make("div","glass-shard");
       n.style.left=lx+"%";n.style.top=ly+"%";n.style.width=bw+"%";n.style.height=bh+"%";
+      n.style.setProperty("--shard-page-left",-w*lx/100+"px");n.style.setProperty("--shard-page-top",-h*ly/100+"px");
       n.style.setProperty("--polygon","polygon("+vertices.map(([u,v])=>((u-lx)/bw*100).toFixed(2)+"% "+((v-ly)/bh*100).toFixed(2)+"%").join(",")+")");
       n.style.setProperty("--cx",((cx-lx)/bw*100).toFixed(2)+"%");
       n.style.setProperty("--cy",((cy-ly)/bh*100).toFixed(2)+"%");
@@ -304,101 +344,190 @@
     document.querySelectorAll("[data-glass-mode]").forEach(btn=>btn.setAttribute("aria-pressed",String(value)));
     positionLight();
   };
-  const stage=(value)=>{
+  let phase=0, phaseAt=0, wave=0, lockedPoint=null, hoverButton=null, hoverTimer=0, escapeControl=null;
+  const obscured=new Set();
+  let stagedTexture=null, textureScroll=0, textureToken=0;
+  const obscure=(active)=>{
+    if(active){
+      for(const el of ROOT.querySelectorAll(".site-header,main,.footer")){
+        if(!el.hasAttribute("inert")){el.inert=true;obscured.add(el);}
+      }
+    } else {
+      for(const el of obscured)el.inert=false;
+      obscured.clear();
+    }
+  };
+  const prepareTexture=()=>{
+    const capture=window.RizoGlassShards;
+    if(!capture)return;
+    const token=++textureToken, y=scrollY;
+    const snapshot=capture.captureAsync ? capture.captureAsync({includePortrait:true})
+      : Promise.resolve(capture.capture({includePortrait:true}));
+    snapshot.then(result=>{
+      if(token===textureToken && result?.url){stagedTexture=result;textureScroll=y;}
+    }).catch(()=>{});
+  };
+  const phaseNames=["calm","angry","frenzy","trapped","shattered"];
+  const enter=(value)=>{
+    phase=value;phaseAt=performance.now();
+    ROOT.dataset.glassPhase=phaseNames[value];
     document.querySelectorAll("[data-glass-mode]").forEach(btn=>btn.dataset.glassStage=String(value));
   };
-  let pressure=0, lastKnock=-Infinity, palmDue=-Infinity, palmSerial=0;
-  const clear=()=>{
-    for(const mark of stamps) mark.node.remove();
-    stamps.length=0; pendingTouch=null;
-    dismissCompanion();
-    resetFracture();
+  const endHoverKnocks=()=>{
+    clearTimeout(hoverTimer);hoverTimer=0;hoverButton=null;
+  };
+  const hoverKnocks=(button)=>{
+    if(!button || phase!==0 || still.matches || !fine.matches){endHoverKnocks();return;}
+    if(button===hoverButton) return;
+    endHoverKnocks();hoverButton=button;
+    const beat=()=>{
+      if(phase!==0 || hoverButton!==button || !button.matches(":hover") || document.hidden){endHoverKnocks();return;}
+      const rect=button.getBoundingClientRect(), mirror=wave++%2===0;
+      impactHand(clamp(rect.left+rect.width*.45+(mirror?-25:16),90,innerWidth-95),
+        clamp(rect.top+rect.height*.35,110,innerHeight-74),mirror?64:-39,75,mirror?24:-21,"tap",mirror,485);
+      hoverTimer=setTimeout(beat,900+noise()*360);
+    };
+    hoverTimer=setTimeout(beat,250);
+  };
+  const removeEscape=()=>{
+    escapeControl?.remove();escapeControl=null;
   };
   const resetGlass=()=>{
-    pressure=0;lastKnock=-Infinity;palmDue=-Infinity;palmSerial=0;shattered=false;
-    clear();palette(false);stage(0);
+    lockedPoint=null;wave=0;stagedTexture=null;++textureToken;
+    for(const mark of stamps) mark.node.remove();
+    stamps.length=0; pendingTouch=null;
+    dismissCompanion();endHoverKnocks();removeEscape();
+    obscure(false);resetFracture();ROOT.classList.remove("is-glass-broken","is-glass-aftermath","is-glass-dragging");
+    palette(false);enter(0);
   };
-  const fistFinale=(delay)=>{
-    if(shattered) return;
-    shattered=true;stage(3);
-    if(still.matches) return;
-    knocking=true;
-    dismissCompanion();hands.classList.add("is-knocking");
-    fracture.classList.add("is-knocking");
-    const w=innerWidth,h=innerHeight,x=w*.53,y=h*.52;
-    later(delay,()=>impactHand(x,y,.025*w,.16*h,-12,"fist",false,920));
-    later(delay+472,()=>crackWeb(x,y,w,h));
-    later(delay+630,()=>scatter(x,y,w,h));
-    later(delay+1610,resetFracture);
-  };
-  const knock=(event,button)=>{
-    if(!event.isTrusted || shattered) return;
-    const now=performance.now(), gap=now-lastKnock;
-    if(gap<48) return;
-    // Closely spaced knocks carry force into the next. Slower strikes dissipate;
-    // the thresholds measure the recent rhythm, never the all-time click count.
-    pressure=pressure*Math.exp(-gap/720)+1;
-    lastKnock=now;
-    if(pressure>=2.04) {
-      if(!ROOT.classList.contains("is-glass-red")) dismissCompanion();
-      palette(true);
-    }
-    if(pressure>=2.38){
-      fistFinale(Math.max(0,palmDue+260-now));
-      return;
-    }
-    stage(ROOT.classList.contains("is-glass-red")?2:1);
-    if(still.matches) return;
-    const i=palmSerial++, mirrored=i%2===1;
-    const bounds=button.getBoundingClientRect();
-    const pointerX=event.detail?event.clientX:bounds.left+bounds.width*.5;
-    const pointerY=event.detail?event.clientY:bounds.top+bounds.height*.5;
+  const trap=(x,y)=>{
+    if(phase!==2 || still.matches) return;
     const w=innerWidth,h=innerHeight;
-    const x=clamp(pointerX+(mirrored?-.2*w:-.12*w),w*.24,w*.78);
-    const y=clamp(pointerY-.13*h,h*.29,h*.69);
-    palmDue=Math.max(now,palmDue+110);
-    later(palmDue-now,()=>impactHand(x,y,mirrored?.12*w:-.052*w,.13*h,mirrored?27:-18,"tap",mirrored,625));
+    x=clamp(x,w*.06,w*.94);y=clamp(y,h*.12,h*.88);
+    lockedPoint={x,y};enter(3);knocking=true;positionLight();
+    if(!stagedTexture || Math.abs(textureScroll-scrollY)>24) later(17,prepareTexture);
+    hands.classList.add("is-knocking");fracture.classList.add("is-knocking");
+    impactHand(x,y,0,32,-9,"trap",false,440);
+    later(350,()=>{if(phase===3){enter(4);crackWeb(x,y,w,h);}});
+    later(468,()=>{
+      if(phase!==4) return;
+      scatter(x,y,w,h);
+      const restoreFocus=ROOT.contains(document.activeElement)&&document.activeElement!==ROOT;
+      ROOT.classList.add("is-glass-broken");obscure(true);
+      escapeControl=make("button","glass-restore");
+      escapeControl.type="button";escapeControl.setAttribute("data-glass-clear","");
+      escapeControl.textContent=document.querySelector("[data-glass-clear]")?.textContent?.trim()||"Clear glass";
+      ROOT.append(escapeControl);if(restoreFocus)escapeControl.focus({preventScroll:true});
+      impactHand(x,y,.02*w,.14*h,-8,"lunge",false,870);
+    });
+    later(1200,()=>{if(phase===4)impactHand(x,y,0,.19*h,11,"grip",false,3280);});
+    later(4520,()=>{
+      if(phase!==4) return;
+      lockedPoint=null;ROOT.classList.add("is-glass-aftermath");
+      stagedTexture=null;++textureToken;resetFracture();positionLight();
+    });
+  };
+  const sendHand=(mode)=>{
+    const options=mode===1 ? {reach:6,touch:3,step:1000} : {reach:10,touch:6,step:200};
+    if(phase!==mode || still.matches) return;
+    const age=performance.now()-phaseAt, w=innerWidth,h=innerHeight;
+    if(mode===2&&age>=11000){trap(aimX,aimY);return;}
+    const limit=fine.matches?options.reach:options.touch;
+    if(hands.querySelectorAll(".glass-hit--reach").length<limit){
+      const serial=wave++, sign=serial%2 ? 1 : -1, mirror=sign>0;
+      const roll=noise();
+      const chase=mode===2&&age>=4450&&serial%3===0;
+      const range=Math.max(45,Math.min(h*.078,w*.20));
+      const x=clamp(chase?aimX+(noise()-.5)*range*.55 : w*(.08+noise()*.84),w*.065,w*.935);
+      const y=clamp(chase?aimY+(noise()-.5)*range*.42 : h*(.13+noise()*.73),h*.12,h*.88);
+      const duration= mode===1? 1160+noise()*480: 1080+noise()*540;
+      const moveIn=duration*.43;
+      const swing=sign*(15+roll*52);
+      impactHand(x,y,sign*w*(.11+noise()*.18),h*(noise()-.31)*.29,swing,"reach",mirror,duration);
+      later(moveIn,()=>{
+        if(phase!==mode)return;
+        if(mode===1){
+          markAt(x,y,{angle:swing,mirrored:mirror,old:serial%2===0,scale:.68+roll*.28});
+        } else if(performance.now()-phaseAt>=5000 &&
+                  Math.hypot(x-aimX,y-aimY)<range){
+          trap(aimX,aimY);
+        }
+      });
+    }
+    const gap=mode===1?options.step+Math.max(0,1300-age)*.30+noise()*170:options.step;
+    later(gap,()=>sendHand(mode));
+  };
+  const activate=(event,button)=>{
+    if(!event.isTrusted || phase>1) return;
+    if(phase===1 && performance.now()-phaseAt<1000) return;
+    const target=phase+1;
+    enter(target);endHoverKnocks();dismissCompanion();
+    const r=button.getBoundingClientRect();
+    if(event.detail && Number.isFinite(event.clientX)){
+      aimX=event.clientX;aimY=event.clientY;
+    } else {
+      aimX=r.left+r.width/2;aimY=r.top+r.height/2;
+    }
+    if(target===2){
+      for(const slam of hands.querySelectorAll(".glass-hit--pound")) slam.remove();
+      palette(true);
+      if(!still.matches){later(185,()=>sendHand(2));later(1100,prepareTexture);}
+    } else if(!still.matches){
+      const w=innerWidth,h=innerHeight;
+      impactHand(clamp(aimX-.12*w,w*.22,w*.76),clamp(aimY-.12*h,h*.24,h*.65),30,106,-14,"pound",false,2800);
+      later(400,()=>sendHand(1));
+    }
   };
   const press=(x,y)=>{
-    if(still.matches || knocking || selection() || performance.now()-lastPress<145) return;
+    if(still.matches || phase>=3 || selection() || performance.now()-lastPress<145) return;
     lastPress=performance.now();
     markAt(x,y);
   };
 
   document.addEventListener("pointermove",updatePosition,{passive:true});
+  document.addEventListener("pointermove",e=>{
+    const grab=pendingTouch;
+    if(!grab?.desktopDrag||grab.id!==e.pointerId||phase>=3)return;
+    const dy=e.clientY-grab.y,dx=e.clientX-grab.x;
+    if(!grab.dragged&&Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)*1.14){
+      grab.dragged=true;ROOT.classList.add("is-glass-dragging");
+      hands.classList.remove("is-pressing");
+    }
+    if(grab.dragged){e.preventDefault();window.scrollTo({top:Math.max(0,grab.lastScroll-dy),behavior:"instant"});}
+  },{passive:false});
   document.addEventListener("pointerdown",e=>{
     if(still.matches || onControl(e.target) || e.button!==0) return;
-    pendingTouch={id:e.pointerId,x:e.clientX,y:e.clientY,lastScroll};
+    pendingTouch={id:e.pointerId,x:e.clientX,y:e.clientY,lastScroll,desktopDrag:e.pointerType==="mouse"&&!e.shiftKey};
     if(e.pointerType!=="touch"){updatePosition(e);hands.classList.add("is-pressing");}
     clearTimeout(pressTimer);
   },{passive:true});
   document.addEventListener("pointerup",e=>{
     const was=pendingTouch;
-    pendingTouch=null;
+    pendingTouch=null;ROOT.classList.remove("is-glass-dragging");
     clearTimeout(pressTimer);
     pressTimer=setTimeout(()=>hands.classList.remove("is-pressing"),115);
-    if(!was || was.id!==e.pointerId || onControl(e.target) || Math.abs(was.lastScroll-scrollY)>9) return;
+    if(!was || was.dragged || was.id!==e.pointerId || onControl(e.target) || Math.abs(was.lastScroll-scrollY)>9) return;
     if(Math.hypot(was.x-e.clientX,was.y-e.clientY)>12) return;
     if(e.pointerType==="touch"){ aimX=e.clientX; aimY=e.clientY; positionLight();}
     press(e.clientX,e.clientY);
   },{passive:true});
-  document.addEventListener("pointercancel",()=>{pendingTouch=null;hands.classList.remove("is-pressing");},{passive:true});
+  document.addEventListener("pointercancel",()=>{pendingTouch=null;ROOT.classList.remove("is-glass-dragging");hands.classList.remove("is-pressing");},{passive:true});
   document.documentElement.addEventListener("pointerleave",hideHand);
   window.addEventListener("blur",hideHand);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){dismissCompanion();if(knocking)resetFracture();}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){dismissCompanion();endHoverKnocks();if(phase>0&&!ROOT.classList.contains("is-glass-aftermath"))resetGlass();}});
   window.addEventListener("scroll",()=>{lastScroll=scrollY;setStampPositions();},{passive:true});
   document.addEventListener("click",e=>{
     const btn=e.target instanceof Element ? e.target.closest("[data-glass-mode],[data-glass-clear]") : null;
     if(!btn) return;
     e.preventDefault();
-    if(btn.hasAttribute("data-glass-mode")) knock(e,btn);
-    else resetGlass();
+    if(btn.hasAttribute("data-glass-mode")) activate(e,btn);
+    else {const fromAftermath=btn.classList.contains("glass-restore");resetGlass();if(fromAftermath)document.querySelector("[data-glass-mode]")?.focus({preventScroll:true});}
   });
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&(stamps.length||Number.isFinite(lastKnock))) resetGlass();
+    if(e.key==="Escape"&&(stamps.length||phase>0)){const restoreFocus=phase===4;resetGlass();if(restoreFocus)document.querySelector("[data-glass-mode]")?.focus({preventScroll:true});}
   });
-  still.addEventListener("change",()=>{ if(still.matches){clear();hands.classList.remove("is-present","is-pressing");} });
+  still.addEventListener("change",()=>{ if(still.matches){resetGlass();hands.classList.remove("is-present","is-pressing");} });
   window.addEventListener("resize",()=>{handWidth=clamp(innerWidth*.225,168,362);setStampPositions();applyPose();},{passive:true});
-  stage(0);
+  enter(0);
   if(fine.matches && !still.matches){hands.classList.add("is-present");applyPose();}
 })();

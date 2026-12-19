@@ -62,7 +62,7 @@ body.is-glass-red .glass-print { opacity:.48; }
     conic-gradient(from 164deg at var(--cx) var(--cy),transparent 4%,#fff0df45 12%,#2d030fe0 25%,#ef56627a 39%,#2b0007da 48%,transparent 60%),
     linear-gradient(135deg,#950717b8,#370814de);
   clip-path:var(--polygon);
-  opacity:0; animation:glass-fly .87s cubic-bezier(.16,.64,.25,1) var(--chip-delay,0ms) both;
+  opacity:0; animation:glass-fly 2.2s cubic-bezier(.16,.64,.25,1) var(--chip-delay,0ms) both;
   will-change:transform,opacity;
 }
 @keyframes glass-impress {
@@ -191,3 +191,67 @@ body.is-glass-red .glass-fracture {mix-blend-mode:normal;}
   100% {opacity:0;transform:translate(-58%,-42%) translate3d(0,78px,0) rotate(-9deg) scale(.72);}
 }
 @keyframes glass-fist-contact {0%,38%{opacity:0} 51.3%,68%{opacity:.96} 100%{opacity:0}}
+
+.glass-ambience {transition-duration:1.2s;}
+.glass-light {width:clamp(220px,21.7vw,312px);height:clamp(188px,19vw,274px);}
+.glass-hand-creases {stroke-opacity:.095;}
+body.is-glass-red .glass-hand-creases {stroke-opacity:.075;}
+.glass-hit--reach {
+  animation:glass-reach-behind var(--slap-duration,1300ms) cubic-bezier(.18,.51,.27,1) both;
+  width:clamp(146px,22.2vw,330px);
+}
+.glass-hit--reach.is-mirrored {width:clamp(133px,20.5vw,306px);}
+.glass-hit--reach .glass-hit-soft {filter:blur(18px);}
+.glass-hit--reach .glass-hit-crisp {animation:glass-reach-close var(--slap-duration,1300ms) linear both;}
+@keyframes glass-reach-behind {
+  0%{opacity:0;transform:translate(-54%,-48%) translate3d(var(--entry-x),var(--entry-y),0) rotate(calc(var(--slap-turn) - 14deg)) scale(.52,.61)}
+  20%{opacity:.51;transform:translate(-54%,-48%) translate3d(calc(var(--entry-x)*.38),calc(var(--entry-y)*.5),0) rotate(calc(var(--slap-turn) - 7deg)) scale(.79,.82)}
+  43%,60%{opacity:.91;transform:translate(-54%,-48%) translate3d(0,0,0) rotate(var(--slap-turn)) scale(1.02,1)}
+  100%{opacity:0;transform:translate(-54%,-48%) translate3d(calc(var(--entry-x)*.66),calc(var(--entry-y)*1.2),0) rotate(calc(var(--slap-turn) + 10deg)) scale(.58,.67)}
+}
+@keyframes glass-reach-close {0%,23%{opacity:0}43%,62%{opacity:.94}83%,100%{opacity:0}}
+.glass-hit--pound {width:clamp(174px,33vw,480px);animation:glass-pounding .35s ease 8 both;}
+.glass-hit--pound .glass-hit-crisp {animation:glass-pounding-contact .35s linear 8 both;}
+@keyframes glass-pounding {
+  0%,100%{opacity:.32;transform:translate(-58%,-43%) translate3d(11px,69px,0) rotate(-15deg) scale(.72)}
+  61%{opacity:.94;transform:translate(-58%,-43%) translate3d(0,0,0) rotate(-1deg) scale(1.035,.96)}
+}
+@keyframes glass-pounding-contact{0%,28%,100%{opacity:0}62%{opacity:.94}}
+.glass-hit--trap {width:clamp(165px,33vw,485px);animation:glass-trap .43s ease both;}
+.glass-hit--trap .glass-hit-crisp {animation:glass-trap-contact .43s linear both;}
+@keyframes glass-trap {
+  0%{opacity:.64;transform:translate(-54%,-48%) rotate(-5deg) scale(.87)}
+  47%{opacity:.64;transform:translate(-54%,-48%) translate3d(-6px,31px,0) rotate(-12deg) scale(.72)}
+  82%{opacity:1;transform:translate(-54%,-48%) rotate(1deg) scale(1.11,.97)}
+  100%{opacity:.88;transform:translate(-54%,-48%) rotate(-1deg) scale(1.04,.99)}
+}
+@keyframes glass-trap-contact{0%,46%{opacity:0}81%,100%{opacity:.98}}
+.glass-hit--lunge {width:clamp(180px,33vw,490px);animation:glass-hand-lunge .88s cubic-bezier(.17,.56,.33,1) both;}
+.glass-hit--lunge .glass-hit-crisp {opacity:.92;}
+@keyframes glass-hand-lunge {
+  0%{opacity:.92;transform:translate(-55%,-43%) rotate(-1deg) scale(1.03)}
+  72%{opacity:.97;transform:translate(-55%,-43%) translate(-2vw,2vh) rotate(-4deg) scale(2.41)}
+  100%{opacity:0;transform:translate(-55%,-43%) translate(-2vw,2vh) rotate(-4deg) scale(2.46)}
+}
+.glass-hit--grip {width:clamp(200px,37vw,540px);animation:glass-hand-recede 3.28s linear both;}
+.glass-hit--grip .glass-hit-crisp {animation:glass-hand-defocus 3.28s linear both;}
+@keyframes glass-hand-recede {
+  0%{opacity:0;transform:translate(-55%,-43%) rotate(-4deg) scale(2.28)}
+  8%,19%{opacity:.96;transform:translate(-55%,-43%) rotate(-4deg) scale(2.23)}
+  52%{opacity:.82;transform:translate(-55%,-43%) translate(1vw,2.2vh) rotate(-10deg) scale(1.49)}
+  84%{opacity:.30;transform:translate(-55%,-43%) translate(1vw,4vh) rotate(-14deg) scale(.75)}
+  100%{opacity:0;transform:translate(-55%,-43%) translate(1vw,7vh) rotate(-17deg) scale(.45)}
+}
+@keyframes glass-hand-defocus {0%,25%{opacity:.98}70%,100%{opacity:0}}
+body.is-glass-broken :is(.site-header, main, .footer) {opacity:.06;transition:opacity .20s ease;}
+body.is-glass-broken :is(.site-header, main, .footer):focus-within {opacity:1;}
+.glass-restore {
+  position:fixed;z-index:12;right:clamp(16px,5vw,72px);bottom:clamp(20px,5.2vh,46px);color:#fff;
+  background:#5b0811;border:1px solid #e5a4a6;padding:.62rem 1rem;font:650 13px/1.15 system-ui,sans-serif;cursor:pointer;
+}
+.glass-restore:focus-visible {outline:2px solid #fff;outline-offset:3px;}
+body.is-glass-dragging {cursor:grabbing;user-select:none;}
+
+body.is-glass-aftermath :is(.site-header, main, .footer){visibility:hidden;opacity:0;}
+body.is-glass-aftermath .glass-light{opacity:0;transition:opacity .65s ease;}
+body.is-glass-aftermath .glass-hands{visibility:hidden;}
