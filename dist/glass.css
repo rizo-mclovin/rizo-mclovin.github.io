@@ -1,0 +1,73 @@
+/* The four glass passes are deliberately decorative and never take input. */
+.glass-ambience,.glass-hands,.glass-fracture {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none;
+}
+.glass-ambience {
+  z-index:0; opacity:0;
+  transition:opacity .55s cubic-bezier(.2,.6,.2,1);
+  background:
+    radial-gradient(ellipse 15rem 12rem at var(--glass-x,68%) var(--glass-y,43%), #fff3e1 0%, #ffc6ac 9%, #ed5152 32%, #be081c 62%, transparent 100%),
+    radial-gradient(ellipse 95% 87% at 53% 25%, #a60d20, #8d0618 53%, #630a15 100%);
+}
+body.is-glass-red .glass-ambience { opacity:1; }
+.glass-hands {
+  z-index:5; mix-blend-mode:difference;
+  --glass-palm:#f6f6f4;
+}
+.glass-hand,.glass-print {
+  position:absolute; top:0; left:0; display:block;
+  width:clamp(168px,22.5vw,362px); aspect-ratio:240 / 375;
+  color:var(--glass-palm); transform-origin:51% 50%;
+}
+.glass-hand {
+  opacity:0; filter:blur(var(--glass-blur,13px));
+  transition:opacity .26s ease, filter .22s ease;
+  will-change:transform,filter;
+}
+.glass-hands.is-present .glass-hand { opacity:.87; }
+.glass-hands.is-pressing .glass-hand { filter:blur(1.1px); opacity:.98; transition:filter .1s; }
+.glass-hand--point { display:none; }
+.glass-hands.is-pointing .glass-hand--open { display:none; }
+.glass-hands.is-pointing .glass-hand--point {
+  display:block; width:clamp(135px,18.5vw,290px); filter:blur(calc(var(--glass-blur,13px) * .66)); opacity:.84;
+}
+.glass-print { opacity:.88; animation:glass-impress .38s cubic-bezier(.16,.8,.24,1) backwards; }
+body.is-glass-red .glass-hands { mix-blend-mode:multiply; --glass-palm:#230008; }
+body.is-glass-red .glass-hands.is-present .glass-hand { opacity:.82; }
+body.is-glass-red .glass-print { opacity:.48; }
+.glass-definitions { position:absolute; inset:0; width:0; height:0; }
+.glass-fracture { z-index:7; perspective:620px; }
+.glass-shard {
+  position:absolute; inset:0; transform-origin:var(--cx) var(--cy);
+  background:
+    conic-gradient(from 164deg at var(--cx) var(--cy),transparent 4%,#fff0df45 12%,#2d030fe0 25%,#ef56627a 39%,#2b0007da 48%,transparent 60%),
+    linear-gradient(135deg,#950717b8,#370814de);
+  clip-path:var(--polygon);
+  opacity:0; animation:glass-fly .94s cubic-bezier(.16,.64,.25,1) both;
+  will-change:transform,opacity;
+}
+@keyframes glass-impress {
+  from {opacity:.11; filter:blur(3px);}
+  to {opacity:.88; filter:blur(0);}
+}
+@keyframes glass-fly {
+  0% {opacity:0; transform:translate3d(0,0,0) rotate(0deg);}
+  9% {opacity:.88; transform:translate3d(0,0,0) rotate(0deg);}
+  41% {opacity:.68;}
+  100% {opacity:0; transform:translate3d(var(--dx),var(--dy),var(--dz)) rotate(var(--spin));}
+}
+@media (pointer:coarse) {
+  .glass-hand {display:none!important;}
+  .glass-print {width:clamp(119px,34vw,260px); opacity:.73;}
+  .glass-ambience {background:
+    radial-gradient(ellipse 9rem 9rem at var(--glass-x,67%) var(--glass-y,43%),#fcd6b197 0%,#b91d32 40%,transparent 100%),
+    radial-gradient(ellipse 100% 88% at 52% 20%,#a60d20,#680b17);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .glass-hands,.glass-fracture {display:none!important;}
+  .glass-ambience {transition:none;}
+}
+@media (forced-colors:active) { .glass-ambience,.glass-hands,.glass-fracture {display:none!important;} }
+/* SVG gradients inherit color at their definition, not at the <use> site. */
+.glass-definitions { color:#f6f6f4; }
+body.is-glass-red .glass-definitions { color:#230008; }
