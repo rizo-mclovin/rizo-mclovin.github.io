@@ -5,9 +5,12 @@
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer:fine)");
-  const open = "M 98 371 C 92 345 96 321 88 304 C 78 282 62 274 47 256 C 36 242 22 232 12 221 C 6 214 5 202 11 196 C 18 188 29 191 38 196 L 64 213 C 71 217 77 219 82 215 C 85 211 82 202 79 195 L 48 111 C 42 96 42 88 48 83 C 56 77 66 80 71 88 C 81 105 91 131 104 159 C 107 165 111 163 110 156 C 107 131 94 73 92 49 C 90 36 93 25 102 23 C 114 20 121 29 123 42 C 128 63 135 118 141 152 C 142 158 146 158 147 151 L 147 25 C 147 13 152 5 161 5 C 171 5 177 14 177 27 L 176 148 C 176 153 181 155 184 148 C 191 126 195 92 201 75 C 205 65 211 60 220 64 C 227 67 229 74 226 85 C 221 113 218 145 216 175 C 216 183 220 191 222 203 C 228 223 225 245 219 260 C 209 285 202 296 203 318 C 203 337 206 350 203 371 Z";
-  const point = "M 79 371 C 72 339 80 316 67 289 C 62 276 49 259 43 242 C 36 218 43 192 45 177 C 46 160 40 144 40 128 L 35 38 C 34 21 36 13 43 9 C 53 4 62 11 64 25 L 77 143 C 82 149 84 145 90 137 C 97 128 112 128 120 135 C 128 122 151 123 160 139 C 173 130 191 138 194 156 C 208 151 222 163 224 181 C 227 208 217 236 208 252 C 198 272 181 292 181 312 L 185 371 Z";
-  const fist = "M 91 371 C 91 328 93 309 81 284 C 68 260 55 241 42 224 C 31 210 31 196 40 181 C 32 149 40 114 58 103 C 66 97 75 98 83 101 C 84 78 95 59 111 58 C 122 57 131 62 135 71 C 143 50 160 44 173 52 C 181 56 187 65 189 77 C 200 68 216 73 224 85 C 234 101 230 123 226 142 C 228 166 227 192 216 215 C 207 236 196 250 192 276 C 188 300 198 334 198 371 Z";
+  const open = "M 94 375 C 96 354 96 332 93 313 C 91 300 84 288 76 277 C 65 263 58 253 50 245 C 39 232 28 224 16 214 C 7 207 5 199 10 193 C 15 186 24 187 31 191 C 40 195 48 203 55 208 C 62 213 72 219 79 218 C 85 216 88 212 85 204 C 82 195 79 187 75 178 C 68 161 62 148 57 134 L 46 106 C 41 96 41 88 47 83 C 53 78 60 79 65 85 C 69 89 71 96 74 102 C 79 113 83 123 89 136 L 102 162 C 104 167 108 167 109 163 C 110 157 105 143 103 136 C 98 117 93 98 88 79 C 85 67 83 56 83 47 C 82 37 86 30 94 29 C 103 27 110 32 113 41 L 119 67 C 122 78 123 90 126 101 C 129 118 132 133 137 150 C 139 156 143 157 145 151 C 147 139 147 129 147 116 C 148 99 148 81 149 65 L 149 29 C 149 16 151 7 159 5 C 168 3 175 9 177 19 C 179 26 178 33 178 40 L 177 68 C 177 81 178 94 177 107 L 175 144 C 175 152 178 156 182 152 C 185 148 187 138 189 131 C 193 117 196 105 200 92 L 205 72 C 208 63 214 59 220 61 C 228 63 231 70 230 79 C 229 87 226 93 225 100 L 219 126 C 217 137 214 148 213 160 C 212 172 214 183 217 194 C 222 208 223 218 220 230 C 218 244 213 257 207 270 C 202 281 194 294 190 307 C 185 326 191 350 191 375 Z";
+  const point = "M 95 375 C 97 354 95 330 90 313 C 86 300 78 285 68 274 C 55 260 49 252 45 239 C 39 225 40 210 44 198 C 47 187 50 182 50 174 C 50 166 45 154 44 143 L 41 118 C 39 101 37 86 36 73 L 34 49 C 33 36 32 23 35 16 C 38 8 44 5 50 7 C 57 8 61 14 63 24 C 65 38 66 52 67 67 L 71 106 C 73 124 74 138 78 151 C 79 155 82 156 85 153 C 90 148 93 139 100 135 C 107 131 116 132 122 137 C 125 139 128 143 131 146 C 138 137 147 133 156 136 C 165 139 171 145 175 154 C 182 151 188 152 194 157 C 202 163 205 171 207 180 C 215 179 223 185 225 196 C 228 207 225 220 222 231 C 217 250 208 267 195 282 C 187 292 182 304 182 317 C 182 334 187 359 190 375 Z";
+  const fist = "M 98 375 C 99 355 99 329 94 313 C 90 299 81 286 70 275 C 58 264 45 248 38 235 C 30 221 31 205 37 194 C 35 187 33 179 34 167 C 36 145 37 129 43 114 C 48 101 56 95 65 96 C 73 96 80 100 86 106 C 85 93 88 80 95 70 C 102 61 111 57 120 59 C 128 60 134 65 139 72 C 143 59 151 50 162 48 C 173 46 182 50 188 59 C 193 66 194 78 194 87 C 200 82 206 80 214 82 C 221 84 226 89 229 97 C 234 109 231 125 227 140 C 225 152 226 165 226 175 C 224 201 217 220 207 242 C 200 258 191 270 187 286 C 182 307 185 335 193 375 Z";
+  const contours = {"open":"M 87 209 C 99 203 113 207 125 220 C 135 231 137 244 136 253 M 89 224 C 102 219 111 223 118 232 C 127 245 124 268 112 283 M 104 181 C 126 173 151 170 177 178 C 192 182 202 187 207 196 M 126 209 C 149 190 174 185 193 194 M 145 248 C 149 226 165 211 188 209 M 111 307 C 130 301 154 302 181 308 M 112 318 C 129 313 154 314 174 320","point":"M 47 199 C 55 186 68 185 79 188 C 89 191 97 200 104 207 M 84 156 C 87 170 97 175 109 175 C 117 175 125 170 132 159 M 131 147 C 133 164 145 175 157 175 C 167 175 173 170 177 160 M 176 155 C 178 171 190 181 203 181 M 97 231 C 108 217 127 207 151 210 M 111 312 C 128 307 155 308 174 315","fist":"M 39 195 C 47 184 59 177 77 177 C 91 177 102 182 111 190 C 122 198 124 208 117 216 C 110 223 102 222 91 219 C 79 216 71 215 64 220 M 82 111 C 80 137 78 159 81 175 M 136 77 C 135 103 130 130 131 152 M 193 90 C 191 113 186 135 182 151 M 113 251 C 140 256 173 246 195 228 M 106 308 C 123 304 153 305 178 312"};
+  const partner = "M 96 375 C 93 347 97 332 95 314 C 93 301 85 285 78 277 C 69 266 65 256 58 247 C 48 233 37 224 28 216 C 17 207 12 199 15 192 C 19 183 28 184 34 188 C 44 194 51 201 60 208 C 68 214 76 223 83 219 C 88 216 88 211 85 203 C 81 191 77 179 73 171 C 66 155 60 144 56 130 L 50 112 C 46 101 47 93 52 90 C 58 86 65 89 69 96 C 74 104 76 110 79 117 C 83 127 88 137 92 147 L 101 167 C 103 172 109 173 110 168 C 112 165 108 150 106 141 C 102 127 99 113 96 102 C 92 85 88 67 87 55 C 85 44 89 37 96 36 C 104 34 111 38 114 47 C 117 60 118 69 121 81 C 124 91 127 103 129 113 C 132 130 134 144 138 155 C 140 160 145 160 146 153 C 147 142 146 128 145 117 L 144 83 C 144 71 143 56 143 44 C 142 30 142 18 147 12 C 152 6 160 6 165 12 C 171 18 172 28 172 41 C 172 56 172 67 173 80 C 174 90 174 104 174 116 L 173 151 C 173 157 176 159 180 156 C 184 153 184 147 186 140 C 189 126 192 111 196 95 C 198 86 200 77 204 69 C 209 62 215 61 220 64 C 226 68 227 75 225 83 C 223 94 221 106 218 116 C 216 125 214 136 211 147 C 208 164 208 183 213 196 C 218 209 217 222 215 233 C 213 245 209 257 202 269 C 196 281 189 294 187 309 C 185 327 189 350 190 375 Z";
+  const contour = (id,body,line) => '<g id="'+id+'"><path d="'+body+'" fill="url(#glass-wrist)"/><path d="'+body+'" fill="url(#glass-depth-light)"/>'+(line?'<path class="glass-hand-creases" d="'+line+'" />':'')+'</g>';
   const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n));
   const make = (tag,cls,svg=false) => {
     const el = svg ? document.createElementNS(NS,tag) : document.createElement(tag);
@@ -29,19 +32,19 @@
   }).join("");
   const defs = make("svg","glass-definitions",true);
   defs.setAttribute("aria-hidden","true"); defs.setAttribute("focusable","false");
-  defs.innerHTML = '<defs><linearGradient id="glass-wrist" x2="0%" y2="100%"><stop offset="0%" stop-color="currentColor"/><stop offset="67%" stop-color="currentColor"/><stop offset="81%" stop-color="currentColor" stop-opacity=".77"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient>'
+  defs.innerHTML = '<defs><linearGradient id="glass-wrist" x2="0%" y2="100%"><stop offset="0%" stop-color="currentColor"/><stop offset="62%" stop-color="currentColor"/><stop offset="75%" stop-color="currentColor" stop-opacity=".85"/><stop offset="86%" stop-color="currentColor" stop-opacity=".37"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient><radialGradient id="glass-depth-light" cx="61%" cy="69%" r="55%"><stop offset="0%" stop-color="#737273" stop-opacity=".18"/><stop offset="64%" stop-color="#737273" stop-opacity=".075"/><stop offset="100%" stop-color="#737273" stop-opacity="0"/></radialGradient>'
     + '<mask id="glass-grain" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="375"><rect width="240" height="375" fill="#fff"/><g fill="#000">'+grain+'<path d="M112 136l5 21-4 15 7 5m-56 21 14 7 3 12 14 7m53-77-6 20 10 12-4 13m72 7-11 7 5 11-8 9m-86 12-15 16 5 17m45-9 17-9 8 6 15-7m-73 62 16 9 1 15m15-52 11 7 19-4" fill="none" stroke="#000" stroke-width="1.35" stroke-linecap="round"/></g></mask>'
-    + '<g id="glass-open"><path d="'+open+'" fill="url(#glass-wrist)"/></g>'
-    + '<g id="glass-point"><path d="'+point+'" fill="url(#glass-wrist)"/></g>'
-    + '<g id="glass-fist"><path d="'+fist+'" fill="url(#glass-wrist)"/></g>'
-    + '<g id="glass-print"><use href="#glass-open" mask="url(#glass-grain)"/></g></defs>';
+    + contour("glass-open",open,contours.open)+contour("glass-point",point,contours.point)
+    + contour("glass-fist",fist,contours.fist)+contour("glass-open-partner",partner,null)
+    + '<g id="glass-print"><use href="#glass-open" mask="url(#glass-grain)"/></g><g id="glass-print-echo"><use href="#glass-open-partner" mask="url(#glass-grain)"/></g></defs>';
   const ambience=make("div","glass-ambience"), light=make("div","glass-light");
   const hands=make("div","glass-hands"), motion=make("div","glass-motion"), fracture=make("div","glass-fracture");
   for(const n of [ambience,hands,fracture]) n.setAttribute("aria-hidden","true");
   const moving=svg("glass-hand glass-hand--open","#glass-open");
   const pointer=svg("glass-hand glass-hand--point","#glass-point");
+  const pointerDepth=svg("glass-hand glass-hand--point-depth","#glass-point");
   const pressed=svg("glass-hand glass-hand--pressed","#glass-open");
-  motion.append(moving,pointer,pressed);
+  motion.append(moving,pointerDepth,pointer,pressed);
   hands.append(motion);
   ambience.append(light);
   ROOT.prepend(defs,ambience,hands,fracture);
@@ -72,7 +75,7 @@
     // Both drawings share a wrist. As the fingers fold, blend the contact
     // point from the centre of the palm to the end of the pointing finger.
     const scale=handWidth/240;
-    const ax=(129+(73-129)*pose)*scale, ay=(179+(56-179)*pose)*scale;
+    const ax=(128+(72-128)*pose)*scale, ay=(178+(91-178)*pose)*scale;
     const rad=angle*Math.PI/180;
     const dx=Math.cos(rad)*ax-Math.sin(rad)*ay, dy=Math.sin(rad)*ax+Math.cos(rad)*ay;
     motion.style.transform="translate3d("+(gx-dx).toFixed(2)+"px,"+(gy+11*pose-dy).toFixed(2)+"px,0) rotate("+angle.toFixed(2)+"deg)";
@@ -117,7 +120,9 @@
     if((nextX-aimX)*vx < -160) vx*=.15;
     if((nextY-aimY)*vy < -160) vy*=.15;
     aimX=nextX; aimY=nextY;
+    lastFineTime=performance.now();
     hands.classList.add("is-present");
+    planCompanion();
     const target=control(event.target);
     if(target){
       clearTimeout(releasePose);releasePose=0;
@@ -130,28 +135,73 @@
   const hideHand=()=>{
     clearTimeout(releasePose);releasePose=0;
     hands.classList.remove("is-present","is-pressing");
+    dismissCompanion();
     changePose(false);
   };
   const setStampPositions=()=>{
     for(const mark of stamps) {
-      mark.node.style.transform="translate3d("+mark.x+"px,"+(mark.y-scrollY)+"px,0) translate(-53%,-48%) rotate("+mark.angle+"deg) scale("+mark.scale+")";
+      mark.node.style.transform="translate3d("+mark.x+"px,"+(mark.y-scrollY)+"px,0) translate(-53%,-48%) rotate("+mark.angle+"deg) scale("+(mark.mirrored?-mark.scale:mark.scale)+","+mark.scale+")";
     }
   };
-  const markAt=(x,y)=>{
+  const markAt=(x,y,style={})=>{
     if(still.matches) return;
-    const hue=svg("glass-print","#glass-print");
-    stamps.push({node:hue,x,y:y+scrollY,angle:((++stampId*43)%57)-27,scale:.83+(stampId%4)*.051});
+    const hue=svg("glass-print"+(style.old?" glass-print--echo":""),style.old?"#glass-print-echo":"#glass-print");
+    stamps.push({node:hue,x,y:y+scrollY,angle:style.angle??((++stampId*43)%57)-27,scale:style.scale??(.83+(stampId%4)*.051),mirrored:style.mirrored});
     if(stamps.length>10) stamps.shift().node.remove();
     hands.insertBefore(hue,motion); setStampPositions();
   };
-  // Choreography follows the reference's one-click progression: side strikes,
-  // central palm, visible cracks, outward panes, then the closing hand.
+  // The second hand belongs to the other side of the glass, not the mouse.
+  // It occasionally approaches from the opposite edge and retreats on its own.
+  let companion=null, companionWatch=0, companionEnd=0, companionContact=0, companionVisit=0, lastFineTime=0;
+  const companionAllowed=()=> (
+    fine.matches && innerWidth>=720 && !still.matches && !document.hidden &&
+    !ROOT.classList.contains("is-glass-red") && hands.classList.contains("is-present")
+  );
+  const dismissCompanion=()=>{
+    clearTimeout(companionWatch);clearTimeout(companionEnd);clearTimeout(companionContact);
+    companionWatch=companionEnd=companionContact=0;
+    if(companion){companion.remove();companion=null;}
+  };
+  const companionEnter=()=>{
+    companionWatch=0;
+    if(!companionAllowed() || companion || (companionVisit>0&&performance.now()-lastFineTime>8500)) return;
+    const visit=companionVisit++;
+    const left=aimX>innerWidth*.48;
+    const x=innerWidth*(left ? .34-visit%2*.035 : .70+visit%2*.04);
+    const y=innerHeight*(visit%3===0 ? .31 : visit%3===1 ? .57 : .39);
+    const tilt=left?72-visit%3*9:-69+visit%3*7;
+    const hand=make("div","glass-companion"+(left?" is-mirrored":""));
+    hand.style.left=x+"px";hand.style.top=y+"px";
+    hand.style.setProperty("--companion-entry", (innerWidth*(left?-.19:.19))+"px");
+    hand.style.setProperty("--companion-drop", (visit%3===1?48:-31)+"px");
+    hand.style.setProperty("--companion-tilt",tilt+"deg");
+    hand.append(svg("glass-companion-soft","#glass-open-partner"),svg("glass-companion-crisp","#glass-open-partner"));
+    companion=hand;hands.insertBefore(hand,motion);
+    if(visit%2===0){
+      companionContact=setTimeout(()=>{
+        if(companion===hand && companionAllowed()){
+          markAt(x,y,{angle:tilt,mirrored:left,scale:.96,old:true});
+        }
+      },790);
+    }
+    companionEnd=setTimeout(()=>{
+      if(companion===hand){hand.remove();companion=null;}
+      planCompanion();
+    },1510);
+  };
+  const planCompanion=()=>{
+    if(!companionAllowed() || companionWatch || companion) return;
+    if(companionVisit && performance.now()-lastFineTime>8500) return;
+    const pause=companionVisit ? [11200,15300,13100][(companionVisit-1)%3] : 6800;
+    companionWatch=setTimeout(companionEnter,pause);
+  };
+  // All transient glass effects use one cancellable queue.
   const queues=new Set();
   let knocking=false;
   const later=(delay,action)=>{
     const timer=setTimeout(()=>{
       queues.delete(timer);
-      if(knocking && ROOT.classList.contains("is-glass-red") && !still.matches) action();
+      if(!still.matches && !document.hidden) action();
     },delay);
     queues.add(timer);
   };
@@ -163,15 +213,16 @@
     fracture.classList.remove("is-knocking","is-cracked","is-scattering");
     fracture.replaceChildren();
   };
-  const impactHand=(x,y,dx,dy,rotation,kind)=>{
-    const hit=make("div","glass-hit glass-hit--"+kind);
+  const impactHand=(x,y,dx,dy,rotation,kind,mirrored=false,duration=760)=>{
+    const hit=make("div","glass-hit glass-hit--"+kind+(mirrored?" is-mirrored":""));
+    hit.style.setProperty("--slap-duration",duration+"ms");
     hit.style.left=x+"px";hit.style.top=y+"px";
     hit.style.setProperty("--entry-x",dx+"px");hit.style.setProperty("--entry-y",dy+"px");
     hit.style.setProperty("--slap-turn",rotation+"deg");
-    const poseId=kind==="close"?"#glass-fist":"#glass-open";
+    const poseId=kind==="fist"?"#glass-fist":mirrored?"#glass-open-partner":"#glass-open";
     hit.append(svg("glass-hit-soft",poseId),svg("glass-hit-crisp",poseId));
     fracture.append(hit);
-    later(kind==="center"?900:kind==="close"?720:485,()=>hit.remove());
+    later(duration+20,()=>hit.remove());
   };
   const crackWeb=(x,y,w,h)=>{
     const web=make("svg","glass-cracks",true);
@@ -248,34 +299,65 @@
     fracture.classList.add("is-scattering");
     fracture.append(frag);
   };
-  const knockSequence=()=>{
-    if(still.matches || shattered || knocking) return;
-    shattered=true;knocking=true;
-    hands.classList.add("is-knocking");
-    fracture.classList.add("is-knocking");
-    const w=innerWidth,h=innerHeight,x=w*.53,y=h*.52;
-    const beats=[
-      [135,.34,.76,-.03,.16,-17], [560,.82,.41,.16,.05,32], [1015,.18,.46,-.18,-.04,-49],
-      [1490,.71,.82,.07,.14,19], [1950,.34,.25,-.09,-.14,-22], [2425,.86,.60,.13,.08,45],
-      [2910,.16,.72,-.16,.09,-29], [3380,.61,.36,.16,-.12,22]
-    ];
-    for(const [time,hx,hy,dx,dy,angle] of beats) later(time,()=>impactHand(w*hx,h*hy,w*dx,h*dy,angle,"side"));
-    later(3860,()=>impactHand(x,y,.025*w,.13*h,-9,"center"));
-    later(4195,()=>crackWeb(x,y,w,h));
-    later(4360,()=>scatter(x,y,w,h));
-    later(4900,()=>impactHand(x,y,0,.09*h,-8,"close"));
-    later(5650,resetFracture);
+  const palette=(value)=>{
+    ROOT.classList.toggle("is-glass-red",value);
+    document.querySelectorAll("[data-glass-mode]").forEach(btn=>btn.setAttribute("aria-pressed",String(value)));
+    positionLight();
   };
+  const stage=(value)=>{
+    document.querySelectorAll("[data-glass-mode]").forEach(btn=>btn.dataset.glassStage=String(value));
+  };
+  let pressure=0, lastKnock=-Infinity, palmDue=-Infinity, palmSerial=0;
   const clear=()=>{
     for(const mark of stamps) mark.node.remove();
     stamps.length=0; pendingTouch=null;
+    dismissCompanion();
     resetFracture();
   };
-  const toggle=(value)=>{
-    ROOT.classList.toggle("is-glass-red",value);
-    document.querySelectorAll("[data-glass-mode]").forEach(btn=>btn.setAttribute("aria-pressed",String(value)));
-    shattered=false; clear(); positionLight();
-    if(value) knockSequence();
+  const resetGlass=()=>{
+    pressure=0;lastKnock=-Infinity;palmDue=-Infinity;palmSerial=0;shattered=false;
+    clear();palette(false);stage(0);
+  };
+  const fistFinale=(delay)=>{
+    if(shattered) return;
+    shattered=true;stage(3);
+    if(still.matches) return;
+    knocking=true;
+    dismissCompanion();hands.classList.add("is-knocking");
+    fracture.classList.add("is-knocking");
+    const w=innerWidth,h=innerHeight,x=w*.53,y=h*.52;
+    later(delay,()=>impactHand(x,y,.025*w,.16*h,-12,"fist",false,920));
+    later(delay+472,()=>crackWeb(x,y,w,h));
+    later(delay+630,()=>scatter(x,y,w,h));
+    later(delay+1610,resetFracture);
+  };
+  const knock=(event,button)=>{
+    if(!event.isTrusted || shattered) return;
+    const now=performance.now(), gap=now-lastKnock;
+    if(gap<48) return;
+    // Closely spaced knocks carry force into the next. Slower strikes dissipate;
+    // the thresholds measure the recent rhythm, never the all-time click count.
+    pressure=pressure*Math.exp(-gap/720)+1;
+    lastKnock=now;
+    if(pressure>=2.04) {
+      if(!ROOT.classList.contains("is-glass-red")) dismissCompanion();
+      palette(true);
+    }
+    if(pressure>=2.38){
+      fistFinale(Math.max(0,palmDue+260-now));
+      return;
+    }
+    stage(ROOT.classList.contains("is-glass-red")?2:1);
+    if(still.matches) return;
+    const i=palmSerial++, mirrored=i%2===1;
+    const bounds=button.getBoundingClientRect();
+    const pointerX=event.detail?event.clientX:bounds.left+bounds.width*.5;
+    const pointerY=event.detail?event.clientY:bounds.top+bounds.height*.5;
+    const w=innerWidth,h=innerHeight;
+    const x=clamp(pointerX+(mirrored?-.2*w:-.12*w),w*.24,w*.78);
+    const y=clamp(pointerY-.13*h,h*.29,h*.69);
+    palmDue=Math.max(now,palmDue+110);
+    later(palmDue-now,()=>impactHand(x,y,mirrored?.12*w:-.052*w,.13*h,mirrored?27:-18,"tap",mirrored,625));
   };
   const press=(x,y)=>{
     if(still.matches || knocking || selection() || performance.now()-lastPress<145) return;
@@ -303,18 +385,20 @@
   document.addEventListener("pointercancel",()=>{pendingTouch=null;hands.classList.remove("is-pressing");},{passive:true});
   document.documentElement.addEventListener("pointerleave",hideHand);
   window.addEventListener("blur",hideHand);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&knocking)resetFracture();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){dismissCompanion();if(knocking)resetFracture();}});
   window.addEventListener("scroll",()=>{lastScroll=scrollY;setStampPositions();},{passive:true});
   document.addEventListener("click",e=>{
     const btn=e.target instanceof Element ? e.target.closest("[data-glass-mode],[data-glass-clear]") : null;
     if(!btn) return;
-    if(btn.hasAttribute("data-glass-mode")){e.preventDefault();toggle(!ROOT.classList.contains("is-glass-red"));}
-    else {e.preventDefault();toggle(false);}
+    e.preventDefault();
+    if(btn.hasAttribute("data-glass-mode")) knock(e,btn);
+    else resetGlass();
   });
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&(stamps.length||ROOT.classList.contains("is-glass-red"))) toggle(false);
+    if(e.key==="Escape"&&(stamps.length||Number.isFinite(lastKnock))) resetGlass();
   });
   still.addEventListener("change",()=>{ if(still.matches){clear();hands.classList.remove("is-present","is-pressing");} });
   window.addEventListener("resize",()=>{handWidth=clamp(innerWidth*.225,168,362);setStampPositions();applyPose();},{passive:true});
+  stage(0);
   if(fine.matches && !still.matches){hands.classList.add("is-present");applyPose();}
 })();
