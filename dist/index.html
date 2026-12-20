@@ -2,109 +2,128 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Rizo's software engineering portfolio: web, mobile and applied AI projects.">
-  <meta name="theme-color" content="#e6eaeb">
+  <meta name="theme-color" content="#eef0f1">
   <title>Rizo · Software Engineer</title>
   <link rel="icon" href="./assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/portrait.webp" as="image">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./glass.css">
-  <link rel="stylesheet" href="./glass-page-shards.css">
   <script src="./app.js" defer></script>
-  <script src="./glass-page-shards.js" defer></script>
+  <script src="./vendor/glass-engine.js" defer></script>
+  <script src="./glass-2d.js" defer></script>
+  <script src="./assets/glass-samples.js" defer></script>
+  <script src="./glass-feedback.js" defer></script>
   <script src="./glass.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-t="skip">Skip to content</a>
-  <header class="site-header wrap" id="top">
-    <a class="wordmark" href="#top" aria-label="Rizo · Home">RIZO</a>
-    <nav class="nav" aria-label="Portfolio" data-aria="nav">
-      <a href="#about" data-t="about">About</a>
-      <a href="#work" data-t="work">Projects</a>
-      <a href="#certificates" data-t="certs">Certificates</a>
-    </nav>
-    <div class="utility">
-      <button class="lang" type="button" data-language aria-label="Переключиться на русский">RU</button>
-      <a class="action outline top-action" href="#work" data-t="viewWork">View work</a>
+  <div class="glass-hand" data-glass-hand>
+    <canvas class="glass-hand__glass" data-glass-hand-canvas aria-hidden="true" tabindex="-1"></canvas>
+    <div class="glass-hand__loader" data-glass-hand-loader hidden>
+      <span class="wordmark" aria-hidden="true">Rizo</span>
+      <span class="load-line" aria-hidden="true"></span>
+      <span class="sr" role="status" data-glass-hand-loader-status></span>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <figure class="portrait">
-        <img src="./assets/portrait.webp" width="900" height="772" alt="Black-and-white portrait of Rizo" data-alt="portrait">
-      </figure>
-      <div class="hero-front">
-        <p class="eyebrow hero-eyebrow" data-t="heroKicker">Independent portfolio · Rizo</p>
-        <h1 class="hero-title" id="hero-title">
-          <span data-t="h1a">Software engineer.</span>
-          <span data-t="h1b">Web, mobile and</span>
-          <span data-t="h1c">applied AI.</span>
-        </h1>
-        <div class="hero-bottom">
-          <p class="hero-intro" data-t="intro">I build software for online learning and marketplace sellers, from web and mobile apps to tools that work in Russian and Uzbek.</p>
-          <div class="hero-actions">
-            <a class="action primary" href="#work" data-t="explore">Explore projects</a>
-            <a class="action outline" href="#about" data-t="how">How I work</a>
-            <button type="button" class="action danger" data-glass-mode aria-pressed="false" data-t="dont">Do not press</button>
-          </div>
+    <div class="glass-hand__page">
+      <a class="skip" href="#main" data-t="skip">Skip to content</a>
+      <header class="site-header" id="top">
+        <a class="wordmark" href="#top" aria-label="Rizo · Home" data-aria="home">RIZO</a>
+        <nav class="nav" aria-label="Portfolio" data-aria="nav">
+          <a href="#about" data-t="about">About</a>
+          <a href="#work" data-t="work">Projects</a>
+          <a href="#certificates" data-t="certs">Certificates</a>
+        </nav>
+        <div class="utility">
+          <button type="button" data-feedback="sound" aria-label="Glass sounds" aria-pressed="true" aria-keyshortcuts="M" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+              <path class="signal" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+              <path class="off" d="m16 9 5.5 6m0-6L16 15"/>
+            </svg>
+          </button>
+          <button class="lang" type="button" data-language aria-label="Переключиться на русский">RU</button>
+          <a class="glass-hand__button action outline top-action" href="#work" data-action="viewWork"><span class="glass-hand__button-text" data-t="viewWork">View work</span></a>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <div class="instruction wrap">
-      <p class="eyebrow" data-t="hint">Move to meet the hand · Press the glass to leave a print · Scroll to explore</p>
-      <button class="clear" type="button" data-glass-clear data-t="clear">Clear glass</button>
+      <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <figure class="portrait">
+            <img src="./assets/portrait.webp" width="900" height="772" alt="Black-and-white portrait of Rizo" data-alt="portrait">
+          </figure>
+          <p class="eyebrow hero-eyebrow" data-t="heroKicker">Independent portfolio · Rizo</p>
+          <h1 class="hero-title" id="hero-title">
+            <span data-t="h1a">Software engineer.</span>
+            <span data-t="h1b">Web, mobile and</span>
+            <span data-t="h1c">applied AI.</span>
+          </h1>
+          <div class="hero-bottom">
+            <p class="hero-intro" data-t="intro">I build software for online learning and marketplace sellers, from web and mobile apps to tools that work in Russian and Uzbek.</p>
+            <div class="hero-actions">
+              <a class="glass-hand__button action primary" href="#work" data-action="explore"><span class="glass-hand__button-text" data-t="explore">Explore projects</span></a>
+              <a class="glass-hand__button action outline" href="#about" data-action="how"><span class="glass-hand__button-text" data-t="how">How I work</span></a>
+              <button type="button" class="glass-hand__button action danger" data-glass-mode data-glass-hand-trigger data-action="dont"><span class="glass-hand__button-text" data-t="dont">Do not press</span></button>
+            </div>
+          </div>
+          <div class="instruction">
+            <p class="hint-fine" data-t="hint">Move to meet the hand · Press to touch the glass · Drag to scroll</p>
+            <p class="hint-touch" data-t="touchHint">Touch to meet the hand · Drag to scroll</p>
+            <p class="hint-static" data-t="staticHint">Scroll to explore the portfolio</p>
+            <button class="clear" type="button" data-glass-clear data-t="clear" hidden>Clear glass</button>
+          </div>
+        </section>
+
+        <section class="panel" id="about" aria-labelledby="about-title">
+          <div class="section-title">
+            <p class="eyebrow" data-t="about">About</p>
+            <h2 id="about-title" data-t="aboutTitle">Built to solve real problems.</h2>
+          </div>
+          <div class="columns">
+            <article><span class="index" aria-hidden="true">01</span><h3 data-t="area1">Web platforms</h3><p data-t="area1Text">I work on the features people actually use, from dashboards and course players to chat and marketplace tools.</p></article>
+            <article><span class="index" aria-hidden="true">02</span><h3 data-t="area2">Mobile apps</h3><p data-t="area2Text">I build across iOS and Android and check how shared features behave on real devices.</p></article>
+            <article><span class="index" aria-hidden="true">03</span><h3 data-t="area3">Applied AI</h3><p data-t="area3Text">I integrate language and voice tools into existing products, including on-server speech recognition for Russian and Uzbek.</p></article>
+          </div>
+        </section>
+
+        <section class="panel" id="work" aria-labelledby="work-title">
+          <div class="section-title">
+            <p class="eyebrow" data-t="work">Projects</p>
+            <h2 id="work-title" data-t="workTitle">Selected projects.</h2>
+          </div>
+          <div class="project-list">
+            <details open>
+              <summary><span class="index">01</span><span class="project-name">MARJA</span><span class="category" data-t="p1c">Web, iOS & Android</span><span class="row-toggle" aria-hidden="true"></span></summary>
+              <div class="project-detail"><p data-t="p1">An online learning platform with video lessons, progress tracking and messaging, plus companion apps for iOS and Android.</p><a class="glass-hand__button action outline" href="https://marjagroup.uz/" target="_blank" rel="noopener noreferrer" data-action="openMarja"><span class="glass-hand__button-text" data-t="openMarja">Visit MARJA</span></a></div>
+            </details>
+            <details>
+              <summary><span class="index">02</span><span class="project-name">Kurator AI</span><span class="category" data-t="p2c">Speech recognition</span><span class="row-toggle" aria-hidden="true"></span></summary>
+              <div class="project-detail"><p data-t="p2">A bilingual assistant inside MARJA. One microphone handles Russian and Uzbek, with speech recognition running on the platform’s own server.</p></div>
+            </details>
+            <details>
+              <summary><span class="index">03</span><span class="project-name">Sales Watch</span><span class="category">Telegram</span><span class="row-toggle" aria-hidden="true"></span></summary>
+              <div class="project-detail"><p data-t="p3">A Telegram bot for monitoring marketplace sales.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel" id="certificates" aria-labelledby="cert-title">
+          <div class="section-title">
+            <p class="eyebrow" data-t="certs">Certificates</p>
+            <h2 id="cert-title" data-t="certTitle">Certificates.</h2>
+          </div>
+          <p class="empty-state" data-t="certEmpty">Certificates will be added here.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="wordmark" href="#top" aria-label="Rizo · Home" data-aria="home">RIZO</a>
+        <span class="eyebrow" data-t="footer">Software engineering portfolio</span>
+        <a class="glass-hand__button action outline" href="#top" data-action="back"><span class="glass-hand__button-text" data-t="back">Back to top</span></a>
+      </footer>
     </div>
-
-    <section class="panel wrap" id="about" aria-labelledby="about-title">
-      <div class="section-title">
-        <p class="eyebrow" data-t="about">About</p>
-        <h2 id="about-title" data-t="aboutTitle">Built to solve real problems.</h2>
-      </div>
-      <div class="columns">
-        <article><span class="index" aria-hidden="true">01</span><h3 data-t="area1">Web platforms</h3><p data-t="area1Text">I work on the features people actually use, from dashboards and course players to chat and marketplace tools.</p></article>
-        <article><span class="index" aria-hidden="true">02</span><h3 data-t="area2">Mobile apps</h3><p data-t="area2Text">I build across iOS and Android and check how shared features behave on real devices.</p></article>
-        <article><span class="index" aria-hidden="true">03</span><h3 data-t="area3">Applied AI</h3><p data-t="area3Text">I integrate language and voice tools into existing products, including on-server speech recognition for Russian and Uzbek.</p></article>
-      </div>
-    </section>
-
-    <section class="panel wrap" id="work" aria-labelledby="work-title">
-      <div class="section-title">
-        <p class="eyebrow" data-t="work">Projects</p>
-        <h2 id="work-title" data-t="workTitle">Selected projects.</h2>
-      </div>
-      <div class="project-list">
-        <details open>
-          <summary><span class="index">01</span><span class="project-name">MARJA</span><span class="category" data-t="p1c">Web, iOS & Android</span><span class="row-toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail"><p data-t="p1">An online learning platform with video lessons, progress tracking and messaging, plus companion apps for iOS and Android.</p><a class="action outline" href="https://marjagroup.uz/" target="_blank" rel="noopener noreferrer" data-t="openMarja">Visit MARJA</a></div>
-        </details>
-        <details>
-          <summary><span class="index">02</span><span class="project-name">Kurator AI</span><span class="category" data-t="p2c">Speech recognition</span><span class="row-toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail"><p data-t="p2">A bilingual assistant inside MARJA. One microphone handles Russian and Uzbek, with speech recognition running on the platform’s own server.</p></div>
-        </details>
-        <details>
-          <summary><span class="index">03</span><span class="project-name">Sales Watch</span><span class="category">Telegram</span><span class="row-toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail"><p data-t="p3">A Telegram bot for monitoring marketplace sales.</p></div>
-        </details>
-      </div>
-    </section>
-
-    <section class="panel wrap" id="certificates" aria-labelledby="cert-title">
-      <div class="section-title">
-        <p class="eyebrow" data-t="certs">Certificates</p>
-        <h2 id="cert-title" data-t="certTitle">Certificates.</h2>
-      </div>
-      <p class="empty-state" data-t="certEmpty">Certificates will be added here.</p>
-    </section>
-  </main>
-
-  <footer class="footer wrap">
-    <a class="wordmark" href="#top" aria-label="Rizo · Home">RIZO</a>
-    <span class="eyebrow" data-t="footer">Software engineering portfolio</span>
-    <a class="action outline" href="#top" data-t="back">Back to top</a>
-  </footer>
+  </div>
+  <button type="button" class="glass-restore" data-glass-clear data-t="restore" hidden>Return to portfolio</button>
 </body>
 </html>

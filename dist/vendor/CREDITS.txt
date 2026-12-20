@@ -1,0 +1,53 @@
+Rizo Portfolio · Local preview
+
+Glass Hand by Simone Andreotti
+https://lab.simone-dev.com/glass-hand/
+Scene module https://lab.simone-dev.com/_astro/glassHandScene.DDgK42Ke.js
+Source SHA-256 ba562e10505596c3826e00103df3e7166f56b1d336c1125c4073e6c9d7d97946
+
+glass-engine.js bundles the scene with Three.js for local use.
+The integration changes module imports and loading, connects the portfolio
+layout and image to the shatter renderer, refreshes snapshots after layout
+or language changes, adds summary targets and supports a Canvas 2D fallback.
+The local feedback adapter reads hand positions, contact depth and impact
+events to synchronize sound, vibration and the existing screen motion.
+The visual design and interaction are based on the artist's Glass Hand demo.
+
+No public license for the scene was found during integration.
+This copy was prepared for local review. Check permission from the author
+before publishing or redistributing the scene.
+
+Three.js r185, © 2010–2026 three.js authors
+https://threejs.org/
+The MIT license for Three.js is reproduced in THREE-LICENSE.txt.
+
+Work Sans, Latin variable font, by the Work Sans Project Authors
+https://github.com/weiweihuanghuang/Work-Sans
+SIL Open Font License 1.1. See ../assets/fonts/WORK-SANS-OFL.txt.
+
+Inter, Cyrillic variable font, by the Inter Project Authors
+https://github.com/rsms/inter
+SIL Open Font License 1.1. See ../assets/fonts/INTER-OFL.txt.
+
+The Rizo portrait, projects and portfolio text come from the local project.
+
+Sound recordings used in assets/glass-samples.js
+
+All six recordings below are CC0 1.0 on Freesound.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Tapping on window - 3 types.WAV · bpwebster
+https://freesound.org/people/bpwebster/sounds/658607/
+knocking on a window or glass · launemax
+https://freesound.org/people/launemax/sounds/249932/
+Soft Hand Impacts · JelloApocalypse
+https://freesound.org/people/JelloApocalypse/sounds/802602/
+Hand thumps on wall · lreeve
+https://freesound.org/people/lreeve/sounds/862895/
+Glass Shatter 7.wav · Greg_Surr
+https://freesound.org/people/Greg_Surr/sounds/554568/
+Glass Shattering and Falling · 221Beimesche
+https://freesound.org/people/221Beimesche/sounds/336425/
+
+These recordings were trimmed, filtered, layered, levelled and resampled.
+The CC0 dedication applies to the listed recordings only.
